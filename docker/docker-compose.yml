@@ -1,0 +1,78 @@
+services:
+  servidor:
+    build: ./servidor
+    container_name: servidor-central
+    ports:
+      - "5000:5000"
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  cliente-python-1:
+    build: ./cliente-python
+    container_name: cliente-python-1
+    stdin_open: true  # Mantém entrada padrão aberta
+    tty: true         # Aloca um terminal pseudo-TTY
+    networks:
+      - app-network
+    depends_on:
+      - servidor
+    environment:
+      - HOST=servidor
+      - PORT=5000
+
+  cliente-python-2:
+    build: ./cliente-python
+    container_name: cliente-python-2
+    stdin_open: true
+    tty: true
+    networks:
+      - app-network
+    depends_on:
+      - servidor
+    environment:
+      - HOST=servidor
+      - PORT=5000
+
+  cliente-python-3:
+    build: ./cliente-python
+    container_name: cliente-python-3
+    stdin_open: true
+    tty: true
+    networks:
+      - app-network
+    depends_on:
+      - servidor
+    environment:
+      - HOST=servidor
+      - PORT=5000
+
+  cliente-java-1:
+    build: ./cliente-java
+    container_name: cliente-java-1
+    stdin_open: true
+    tty: true
+    networks:
+      - app-network
+    depends_on:
+      - servidor
+    environment:
+      - HOST=servidor
+      - PORT=5000
+
+  cliente-java-2:
+    build: ./cliente-java
+    container_name: cliente-java-2
+    stdin_open: true
+    tty: true
+    networks:
+      - app-network
+    depends_on:
+      - servidor
+    environment:
+      - HOST=servidor
+      - PORT=5000
+
+networks:
+  app-network:
+    driver: bridge
